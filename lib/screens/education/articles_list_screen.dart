@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sustainable_living_app/models/article.dart';
 import 'package:sustainable_living_app/services/article_service.dart';
-import 'package:sustainable_living_app/screens/education/article_detail_screen.dart';
 import 'package:sustainable_living_app/theme/app_colors.dart';
 
 class ArticlesListScreen extends StatefulWidget {
@@ -253,7 +252,7 @@ class _ArticleCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color:
-                          _getCategoryColor(article.category).withOpacity(0.2),
+                          _getCategoryColor(article.category).withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
@@ -337,17 +336,69 @@ class _ArticleCard extends StatelessWidget {
 class ArticleDetailScreen extends StatelessWidget {
   final Article article;
 
-  const ArticleDetailScreen({required this.article});
+  const ArticleDetailScreen({super.key, required this.article});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Article Details'),
+        title: Text(article.title),
       ),
-      body: const Center(
-        child: Text('Article details coming soon'),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Category
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                article.category,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Title
+            Text(
+              article.title,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            // Reading time
+            Text(
+              '${article.readingTime} min read',
+              style: TextStyle(color: Colors.grey[600]),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Content
+            Text(
+              article.content,
+              style: const TextStyle(
+                fontSize: 16,
+                height: 1.6,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
+
