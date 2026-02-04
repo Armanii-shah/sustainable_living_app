@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sustainable_living_app/screens/waste/waste_logs_screen.dart';
 import 'package:sustainable_living_app/services/auth_service.dart';
 import 'package:sustainable_living_app/screens/auth/login_screen.dart';
 import 'package:sustainable_living_app/screens/education/articles_list_screen.dart';
@@ -163,18 +164,19 @@ class HomeScreen extends StatelessWidget {
 
                   const SizedBox(height: 12),
 
-                  // Waste Tracker (Coming Soon)
+                  // ========== WASTE TRACKER (ACTIVE) ==========
                   _FeatureCard(
                     icon: Icons.delete_outline,
-                    title: 'Waste Reduction Tracker',
+                    title: 'Waste Tracker',
                     description: 'Monitor your recycling habits',
                     color: Colors.orange,
-                    isComingSoon: true,
+                    // Remove isComingSoon flag
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Coming soon! 🚀'),
-                          backgroundColor: AppColors.info,
+                      // Navigate to Waste Logs screen
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const WasteLogsScreen(),
                         ),
                       );
                     },
