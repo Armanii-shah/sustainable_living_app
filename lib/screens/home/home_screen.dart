@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:sustainable_living_app/screens/carbon/carbon_logs_screen.dart';
+import 'package:sustainable_living_app/screens/certifications/certifications_list_screen.dart';
+import 'package:sustainable_living_app/screens/eco_travel/eco_travel_list_screen.dart';
+import 'package:sustainable_living_app/screens/energy_tips/energy_tips_list_screen.dart';
+import 'package:sustainable_living_app/screens/recipes/recipes_list_screen.dart';
 import 'package:sustainable_living_app/screens/waste/waste_logs_screen.dart';
 import 'package:sustainable_living_app/services/auth_service.dart';
 import 'package:sustainable_living_app/screens/auth/login_screen.dart';
 import 'package:sustainable_living_app/screens/education/articles_list_screen.dart';
 import 'package:sustainable_living_app/theme/app_colors.dart';
+import 'package:sustainable_living_app/screens/products/products_list_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -145,18 +151,17 @@ class HomeScreen extends StatelessWidget {
 
                   const SizedBox(height: 12),
 
-                  // Carbon Tracker (Coming Soon)
+                  // Carbon Tracker
                   _FeatureCard(
                     icon: Icons.track_changes,
                     title: 'Carbon Footprint Tracker',
                     description: 'Track your daily carbon emissions',
                     color: Colors.blue,
-                    isComingSoon: true,
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Coming soon! 🚀'),
-                          backgroundColor: AppColors.info,
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const CarbonLogsScreen(),
                         ),
                       );
                     },
@@ -184,18 +189,99 @@ class HomeScreen extends StatelessWidget {
 
                   const SizedBox(height: 12),
 
-                  // Eco Products (Coming Soon)
+                  // ========== ECO PRODUCTS (ACTIVE) ==========
                   _FeatureCard(
                     icon: Icons.shopping_bag_outlined,
                     title: 'Eco Products',
                     description: 'Discover sustainable products',
                     color: Colors.teal,
-                    isComingSoon: true,
+                    // Remove isComingSoon
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Coming soon! 🚀'),
-                          backgroundColor: AppColors.info,
+                      // Navigate to Products screen
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ProductsListScreen(),
+                        ),
+                      );
+                    },
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // ========== SUSTAINABLE RECIPES ==========
+
+                  _FeatureCard(
+                    icon: Icons.restaurant_menu,
+                    title: 'Sustainable Recipes',
+                    description: 'Plant-based meals with low carbon impact',
+                    color: Colors.green,
+                    isComingSoon: false, // Change to false
+                    onTap: () {
+                      // Update this navigation
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const RecipesListScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 12),
+
+                  // ========== GREEN CERTIFICATIONS ==========
+                  _FeatureCard(
+                    icon: Icons.verified_outlined,
+                    title: 'Green Certifications',
+                    description: 'Learn about eco-labels and certifications',
+                    color: Colors.blue,
+                    isComingSoon: false, // Change to false
+                    onTap: () {
+                      // Update navigation
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const CertificationsListScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 12),
+
+                  // ========== ENERGY CONSERVATION TIPS ==========
+                  _FeatureCard(
+                    icon: Icons.lightbulb_outline,
+                    title: 'Energy Conservation Tips',
+                    description: 'Save money and reduce your carbon footprint',
+                    color: Colors.amber,
+                    isComingSoon: false, // Change to false
+                    onTap: () {
+                      // Update navigation
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const EnergyTipsListScreen(),
+                        ),
+                      );
+                    },
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // ========== ECO-TRAVEL SUGGESTIONS ==========
+                  _FeatureCard(
+                    icon: Icons.flight_takeoff,
+                    title: 'Eco-Travel Suggestions',
+                    description:
+                        'Discover sustainable destinations and accommodations',
+                    color: Colors.cyan,
+                    isComingSoon: false, // Change to false
+                    onTap: () {
+                      // Update navigation
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const EcoTravelListScreen(),
                         ),
                       );
                     },

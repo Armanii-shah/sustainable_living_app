@@ -75,18 +75,3 @@ class ArticleService {
     }
   }
 }
-
-// ```
-
-// ---
-
-// ## ✅ **Verify Files Created:**
-
-// Your project should now have:
-// ```
-// lib/
-// ├── models/
-// │   └── article.dart ✅ (NEW)
-// ├── services/
-// │   ├── auth_service.dart ✅
-// │   └── article_service.dart ✅ (NEW)
